@@ -1,12 +1,12 @@
 {
-  "name": "ShiftPro — график и зарплата",
+  "name": "ShiftPro — учёт смен и зарплаты",
   "short_name": "ShiftPro",
-  "lang": "ru",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0c110f",
-  "theme_color": "#111714",
+  "background_color": "#0d1210",
+  "theme_color": "#111614",
+  "lang": "ru",
   "icons": [
     {
       "src": "icon-192.png",

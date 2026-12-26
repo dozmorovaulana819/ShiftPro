@@ -1,137 +1,152 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111714">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="ShiftPro">
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <title>ShiftPro</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0c110f;--panel:#151d19;--panel2:#1b2620;--line:#29372f;--text:#edf5ef;--muted:#91a197;--green:#57d68d;--green2:#173d2b;--red:#ff7777}
-    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
-    header{padding:calc(18px + env(safe-area-inset-top)) 18px 14px;background:linear-gradient(180deg,#17221c,var(--bg))}
-    .brand{display:flex;align-items:center;justify-content:space-between}.brand h1{font-size:25px;margin:0;font-weight:800;letter-spacing:-.7px}.brand h1 span{color:var(--green)} .monthline{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
-    button,input,select{font:inherit}button{border:0;cursor:pointer}.iconbtn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px 13px}.monthtitle{font-weight:700;font-size:17px}
-    main{padding:0 15px 20px;max-width:760px;margin:auto}.tabs{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#111915f2;border-top:1px solid var(--line);backdrop-filter:blur(16px);z-index:5}
-    .tab{background:none;color:var(--muted);font-size:11px;padding:5px 2px;display:grid;gap:4px;justify-items:center}.tab b{font-size:19px;font-weight:500}.tab.active{color:var(--green)}
-    .calendar{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px;margin-top:8px}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:5px}.week{color:var(--muted);font-size:11px;padding-bottom:9px}.day{min-height:43px;border-radius:12px;display:grid;place-items:center;position:relative;background:transparent;color:var(--text)}.day.dim{color:#536158}.day.selected{background:var(--green2);outline:1px solid var(--green);color:#caffdc}.day.has:after{content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--green)}
-    .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.sectionhead h2{font-size:17px;margin:0}.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:10px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.big{font-size:24px;font-weight:800;letter-spacing:-.5px}.green{color:var(--green)}.pill{font-size:12px;color:var(--green);background:var(--green2);border-radius:30px;padding:5px 9px}.empty{text-align:center;padding:24px 12px;color:var(--muted)}
-    .primary{background:var(--green);color:#07130c;font-weight:800;border-radius:13px;padding:12px 16px}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 13px}.danger{color:var(--red);background:#351c1c;border-radius:12px;padding:10px 13px}
-    label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}input,select{width:100%;background:#0d1410;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:12px;min-height:44px}input:focus,select:focus{outline:1px solid var(--green)}
-    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.stat small{color:var(--muted);display:block;margin-bottom:8px}.stat strong{font-size:20px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-    .barbg{height:8px;background:#26332b;border-radius:9px;overflow:hidden;margin-top:9px}.bar{height:100%;background:var(--green);border-radius:9px}.hidden{display:none!important}.subtle{font-size:12px;color:var(--muted);line-height:1.45}
-    dialog{border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);width:min(94vw,480px);padding:18px;max-height:88vh;overflow:auto}dialog::backdrop{background:#000a}.dialoghead{display:flex;justify-content:space-between;align-items:center}.dialoghead h3{margin:0;font-size:18px}
-    .settingrow{padding:13px 0;border-bottom:1px solid var(--line)}.settingrow:last-child{border:0}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111614">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ShiftPro">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>ShiftPro</title>
+<style>
+:root{--bg:#0d1210;--panel:#171f1b;--panel2:#202a24;--line:#2c3931;--text:#f1f5f2;--muted:#9baaa0;--green:#77e0a1;--green2:#2c9b60;--red:#ff7777;--yellow:#f3cc75}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between}h1{font-size:25px;margin:0;font-weight:800;letter-spacing:-.7px}h1 span{color:var(--green)}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+main{padding:8px 14px 100px;max-width:760px;margin:auto}.tabs{position:fixed;bottom:0;left:0;right:0;background:#111815ee;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:5}.tab{flex:1;background:none;border:0;color:var(--muted);font-size:11px;padding:7px 2px}.tab b{display:block;font-size:19px;margin-bottom:3px;font-weight:500}.tab.active{color:var(--green)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin:9px 0}.card h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted)}.big{font-size:27px;font-weight:800;letter-spacing:-.6px}.green{color:var(--green)}.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:var(--panel2);border-radius:13px;padding:12px;min-width:0}.stat .muted{font-size:11px}.stat strong{display:block;font-size:18px;margin-top:5px;overflow-wrap:anywhere}
+button,input,select{font:inherit}button{cursor:pointer}.btn{border:0;border-radius:12px;padding:12px 14px;background:var(--green);color:#092013;font-weight:750}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.danger{background:#512626;color:#ffdada}.btn.small{padding:8px 10px;font-size:12px}.full{width:100%}
+input,select{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#101713;color:var(--text);outline:none}label{display:block;color:var(--muted);font-size:12px;margin:11px 0 6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.formgrid .wide{grid-column:1/-1}
+.monthbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px}.monthbar button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px}.monthbar strong{font-size:16px;text-transform:capitalize}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dow{text-align:center;color:var(--muted);font-size:10px;padding:5px 0}.day{min-height:57px;background:var(--panel2);border:1px solid transparent;border-radius:10px;padding:5px 3px;text-align:left;color:var(--text);font-size:12px;position:relative}.day.empty{background:transparent}.day.today{border-color:var(--green)}.day.has{background:#1b3526}.day .dots{font-size:9px;color:var(--green);display:block;margin-top:5px;line-height:1.2}.day .n{font-weight:700}
+.shift{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.shift:last-child{border:0}.pill{font-size:10px;border-radius:20px;padding:4px 8px;background:#23392b;color:var(--green);white-space:nowrap}.operator{font-size:12px;color:var(--green)}
+.hidden{display:none!important}.section-title{font-size:20px;font-weight:800;margin:8px 2px 12px}.note{font-size:12px;color:var(--muted);line-height:1.5}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.empty{text-align:center;padding:24px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+</style>
 </head>
 <body>
-<header>
-  <div class="brand"><h1>Shift<span>Pro</span></h1><span class="pill">Мой график</span></div>
-  <div class="monthline"><button class="iconbtn" id="prev">‹</button><div class="monthtitle" id="monthTitle"></div><button class="iconbtn" id="next">›</button></div>
-</header>
+<header><div><h1>Shift<span>Pro</span></h1><div class="sub">Учёт смен и зарплаты</div></div><div class="pill">₽ RUB</div></header>
 <main>
-  <section id="scheduleView">
-    <div class="calendar"><div class="week"><span>ПН</span><span>ВТ</span><span>СР</span><span>ЧТ</span><span>ПТ</span><span>СБ</span><span>ВС</span></div><div class="days" id="days"></div></div>
-    <div class="sectionhead"><h2 id="selectedTitle">Выбранный день</h2><button class="primary" id="addShift">＋ Смена</button></div>
-    <div id="selectedContent"></div>
-  </section>
-  <section id="shiftsView" class="hidden">
-    <div class="sectionhead"><h2>История смен</h2><span class="muted" id="shiftCount"></span></div><div id="shiftList"></div>
-  </section>
-  <section id="analyticsView" class="hidden">
-    <div class="sectionhead"><h2>Аналитика</h2></div>
-    <div class="card"><label>Период</label><div class="grid2"><input type="date" id="fromDate"><input type="date" id="toDate"></div></div>
-    <div class="statgrid" id="stats"></div>
-    <div class="card" style="margin-top:10px"><div class="row"><b>Состав зарплаты</b><span class="muted">₽</span></div><div id="breakdown" style="margin-top:13px"></div></div>
-    <div class="card"><b>Смены по дням</b><div id="bars" style="margin-top:14px"></div></div>
-  </section>
-  <section id="settingsView" class="hidden">
-    <div class="sectionhead"><h2>Настройки</h2></div>
-    <div class="card">
-      <div class="settingrow"><label>Процент от личной кассы, %</label><input id="cashRate" type="number" min="0" max="100" step=".1"></div>
-      <div class="settingrow"><label>Процент от вечерних продаж, %</label><input id="eveningRate" type="number" min="0" max="100" step=".1"></div>
-      <div class="actions"><button class="primary" id="saveSettings">Сохранить</button></div>
-      <p class="subtle">Новые проценты применяются только к новым сменам. В закрытой смене ставки фиксируются и не меняются при обновлении настроек.</p>
-    </div>
-    <div class="card"><b>Данные</b><p class="subtle">Смены хранятся локально в этом браузере на устройстве. Не очищайте данные Safari, если хотите сохранить историю.</p><div class="actions"><button class="secondary" id="exportData">Экспортировать резервную копию</button><button class="danger" id="clearData">Удалить все данные</button></div></div>
-    <div class="card"><b>Формула зарплаты</b><p class="subtle">Зарплата = личная касса × ставка + вечерние продажи × ставка. Вечерние продажи считаются отдельно и не входят в личную кассу. Фиксированная ставка и дополнительные начисления — 0 ₽.</p></div>
-  </section>
+<section id="calendarPage">
+ <div class="row between"><div class="section-title">Календарь</div><button class="btn small" onclick="openShift()">＋ Смена</button></div>
+ <div class="card">
+  <div class="monthbar"><button onclick="moveMonth(-1)">‹</button><strong id="monthLabel"></strong><button onclick="moveMonth(1)">›</button></div>
+  <div class="calendar" id="calendar"></div>
+ </div>
+ <div class="card"><h2 id="selectedDateTitle">Смены</h2><div id="dayShifts"></div></div>
+</section>
+<section id="salaryPage" class="hidden">
+ <div class="section-title">Зарплата</div>
+ <div class="card">
+  <div class="monthbar"><button onclick="moveSalaryMonth(-1)">‹</button><strong id="salaryMonthLabel"></strong><button onclick="moveSalaryMonth(1)">›</button></div>
+  <div class="grid">
+   <div class="stat"><div class="muted">Общая личная касса</div><strong id="totalCash">0 ₽</strong></div>
+   <div class="stat"><div class="muted">Общий процент (3%)</div><strong id="totalPool">0 ₽</strong></div>
+   <div class="stat"><div class="muted">Календарных дней</div><strong id="daysInMonth">0</strong></div>
+   <div class="stat"><div class="muted">Всего смен</div><strong id="totalShifts">0</strong></div>
+  </div>
+  <p class="note">Общий процент распределяется между операторами пропорционально числу отработанных смен относительно всех календарных дней месяца. Вечерний процент считается отдельно по продажам каждого оператора.</p>
+ </div>
+ <div id="operatorSalary"></div>
+</section>
+<section id="settingsPage" class="hidden">
+ <div class="section-title">Настройки</div>
+ <div class="card"><h2>Операторы</h2>
+  <label>Оператор 1</label><input id="op1" maxlength="35" placeholder="Имя оператора 1">
+  <label>Оператор 2</label><input id="op2" maxlength="35" placeholder="Имя оператора 2">
+  <div class="actions"><button class="btn full" onclick="saveSettings()">Сохранить имена</button></div>
+ </div>
+ <div class="card"><h2>Резервная копия</h2><p class="note">Сохраняйте копию регулярно, особенно перед обновлением приложения или очисткой данных Safari.</p>
+  <div class="actions"><button class="btn secondary full" onclick="exportData()">Экспортировать данные</button><button class="btn secondary full" onclick="document.getElementById('importFile').click()">Импортировать данные</button><input id="importFile" type="file" accept="application/json,.json" class="hidden" onchange="importData(event)"></div>
+ </div>
+ <div class="card"><h2>Правила расчёта</h2><p class="note">Общая кассовая часть: сумма личной кассы всех смен × 3%, затем распределение по количеству смен каждого оператора / календарные дни месяца. Вечерняя часть: вечерние продажи оператора × 5%. Ставки сохраняются в каждой смене и не меняются задним числом.</p></div>
+</section>
 </main>
 <nav class="tabs">
-  <button class="tab active" data-tab="schedule"><b>▦</b>График</button><button class="tab" data-tab="shifts"><b>◷</b>Смены</button><button class="tab" data-tab="analytics"><b>▥</b>Аналитика</button><button class="tab" data-tab="settings"><b>⚙</b>Настройки</button>
+ <button class="tab active" data-page="calendarPage" onclick="showPage('calendarPage',this)"><b>▦</b>Календарь</button>
+ <button class="tab" data-page="salaryPage" onclick="showPage('salaryPage',this)"><b>₽</b>Зарплата</button>
+ <button class="tab" data-page="settingsPage" onclick="showPage('settingsPage',this)"><b>⚙</b>Настройки</button>
 </nav>
-<dialog id="shiftDialog">
-  <div class="dialoghead"><h3 id="dialogTitle">Новая смена</h3><button class="iconbtn" id="closeDialog">✕</button></div>
-  <form id="shiftForm">
-    <input type="hidden" id="shiftId">
-    <label>Дата</label><input type="date" id="shiftDate" required>
-    <div class="grid2"><div><label>Начало</label><input type="time" id="startTime" value="10:00" required></div><div><label>Окончание</label><input type="time" id="endTime" value="22:00" required></div></div>
-    <label>Личная касса, ₽</label><input type="number" id="cash" min="0" step="0.01" value="0" required>
-    <label>Вечерние продажи, ₽</label><input type="number" id="evening" min="0" step="0.01" value="0" required>
-    <div class="card" style="margin-top:13px"><div class="row"><span class="muted">Расчётная зарплата</span><strong class="big green" id="preview">0 ₽</strong></div><p class="subtle" id="rateHint"></p></div>
-    <div class="actions"><button class="primary" type="submit" style="flex:1">Сохранить смену</button><button type="button" class="secondary hidden" id="closeShift">Закрыть смену</button></div>
-    <div class="actions"><button type="button" class="danger hidden" id="deleteShift">Удалить смену</button></div>
-  </form>
-</dialog>
+<div id="modal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:10;display:flex;align-items:flex-end">
+ <div style="background:var(--panel);border-radius:20px 20px 0 0;padding:20px;width:100%;max-height:92vh;overflow:auto;padding-bottom:calc(22px + env(safe-area-inset-bottom))">
+  <div class="row between"><h2 id="modalTitle" style="margin:0">Новая смена</h2><button class="btn secondary small" onclick="closeModal()">Закрыть</button></div>
+  <input type="hidden" id="shiftId">
+  <label>Дата смены</label><input type="date" id="shiftDate">
+  <label>Оператор</label><select id="shiftOperator"><option value="0">Оператор 1</option><option value="1">Оператор 2</option></select>
+  <div class="formgrid">
+   <div><label>Личная касса, ₽</label><input type="number" min="0" step="0.01" id="cash" placeholder="0"></div>
+   <div><label>Вечерние продажи, ₽</label><input type="number" min="0" step="0.01" id="evening" placeholder="0"></div>
+   <div><label>Кассовая ставка, %</label><input type="number" min="0" step="0.1" id="cashRate" value="3"></div>
+   <div><label>Вечерняя ставка, %</label><input type="number" min="0" step="0.1" id="eveningRate" value="5"></div>
+  </div>
+  <div class="actions"><button class="btn full" onclick="saveShift()">Сохранить смену</button><button id="deleteShift" class="btn danger full hidden" onclick="deleteShift()">Удалить смену</button></div>
+ </div>
+</div>
 <script>
-const $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(Number(n)||0);
-const today=()=>{let d=new Date();return localDate(d)};
-function localDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-let data=JSON.parse(localStorage.getItem('shiftpro_data')||'{"shifts":[],"settings":{"cashRate":3,"eveningRate":5}}');
-if(!data.settings)data.settings={cashRate:3,eveningRate:5}; if(!data.shifts)data.shifts=[];
-let cursor=new Date(), selected=today(), activeTab='schedule';
-const persist=()=>localStorage.setItem('shiftpro_data',JSON.stringify(data));
-const getShift=date=>data.shifts.find(s=>s.date===date);
-function pay(s){return (Number(s.cash)||0)*(Number(s.cashRate??data.settings.cashRate)||0)/100+(Number(s.evening)||0)*(Number(s.eveningRate??data.settings.eveningRate)||0)/100}
+const KEY='shiftpro_data_v2';
+let data, viewDate=new Date(), salaryDate=new Date(), selectedDate=iso(new Date());
+const $=id=>document.getElementById(id);
+function iso(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function money(n){return (Number(n)||0).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽'}
+function load(){
+ try{data=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){data=null}
+ if(!data){
+  let old=null;try{old=JSON.parse(localStorage.getItem('shiftpro_data_v1')||localStorage.getItem('shiftpro')||'null')}catch(e){}
+  data={operators:['Оператор 1','Оператор 2'],shifts:[]};
+  const arr=Array.isArray(old)?old:(old?.shifts||old?.entries||[]);
+  if(Array.isArray(arr)) data.shifts=arr.map((s,i)=>({id:s.id||String(Date.now()+i),date:s.date||s.day||iso(new Date()),operator:0,cash:Number(s.cash??s.personalCash??s.amount??0),evening:Number(s.evening??s.eveningSales??0),cashRate:Number(s.cashRate??s.rate??3),eveningRate:Number(s.eveningRate??5)}));
+  persist();
+ }
+ if(!Array.isArray(data.operators))data.operators=['Оператор 1','Оператор 2'];
+ if(!Array.isArray(data.shifts))data.shifts=[];
+ data.shifts=data.shifts.map(s=>({...s,operator:Number(s.operator)||0,cash:Number(s.cash)||0,evening:Number(s.evening)||0,cashRate:Number(s.cashRate??3),eveningRate:Number(s.eveningRate??5)}));
+}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function showPage(id,btn){['calendarPage','salaryPage','settingsPage'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));if(id==='salaryPage')renderSalary();if(id==='settingsPage'){ $('op1').value=data.operators[0];$('op2').value=data.operators[1]}}
+function moveMonth(n){viewDate=new Date(viewDate.getFullYear(),viewDate.getMonth()+n,1);renderCalendar()}
+function moveSalaryMonth(n){salaryDate=new Date(salaryDate.getFullYear(),salaryDate.getMonth()+n,1);renderSalary()}
 function renderCalendar(){
-  $('monthTitle').textContent=cursor.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
-  const y=cursor.getFullYear(),m=cursor.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,total=new Date(y,m+1,0).getDate();
-  let html='';for(let i=0;i<offset;i++)html+='<span></span>';
-  for(let d=1;d<=total;d++){let date=localDate(new Date(y,m,d)),s=getShift(date);html+=`<button class="day ${date===selected?'selected':''} ${s?'has':''}" data-date="${date}">${d}</button>`}
-  $('days').innerHTML=html;
-  $('days').querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{selected=b.dataset.date;renderCalendar();renderSelected()});
+ $('monthLabel').textContent=viewDate.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+ const y=viewDate.getFullYear(),m=viewDate.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+ let html=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="dow">${x}</div>`).join('');
+ for(let i=0;i<offset;i++)html+='<div class="day empty"></div>';
+ for(let d=1;d<=days;d++){let date=iso(new Date(y,m,d)),ss=data.shifts.filter(s=>s.date===date);html+=`<button class="day ${ss.length?'has':''} ${date===iso(new Date())?'today':''}" onclick="selectDay('${date}')"><span class="n">${d}</span>${ss.length?`<span class="dots">${ss.length} смен${ss.length>1?'ы':''}</span>`:''}</button>`}
+ $('calendar').innerHTML=html;renderDay();
 }
-function dateLabel(date,opts={weekday:'long',day:'numeric',month:'long'}){return new Date(date+'T12:00:00').toLocaleDateString('ru-RU',opts)}
-function renderSelected(){
- $('selectedTitle').textContent=dateLabel(selected);
- const s=getShift(selected);
- if(!s){$('selectedContent').innerHTML='<div class="card empty">На этот день смена не запланирована.<br><span class="subtle">Можно добавить смену или оставить выходной.</span></div>';return}
- $('selectedContent').innerHTML=`<div class="card"><div class="row"><div><div class="muted">${s.closed?'Закрытая смена':'Запланированная смена'}</div><div class="big">${s.start} — ${s.end}</div></div><span class="pill">${s.closed?'Завершена':'В плане'}</span></div><div class="statgrid" style="margin-top:14px"><div class="stat"><small>Личная касса</small><strong>${money(s.cash)}</strong></div><div class="stat"><small>Вечерние продажи</small><strong>${money(s.evening)}</strong></div></div><div class="row" style="margin-top:15px"><span class="muted">Зарплата</span><strong class="big green">${money(pay(s))}</strong></div><div class="actions"><button class="secondary" id="editSelected">Изменить</button></div></div>`;
- $('editSelected').onclick=()=>openEditor(s);
+function selectDay(date){selectedDate=date;renderCalendar()}
+function renderDay(){
+ $('selectedDateTitle').textContent=new Date(selectedDate+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+ let ss=data.shifts.filter(s=>s.date===selectedDate).sort((a,b)=>a.operator-b.operator);
+ $('dayShifts').innerHTML=ss.length?ss.map(s=>`<div class="shift"><div><div><b>${esc(data.operators[s.operator]||'Оператор')}</b></div><div class="muted" style="font-size:12px;margin-top:4px">Касса ${money(s.cash)} · Вечер ${money(s.evening)}</div></div><button class="btn secondary small" onclick="editShift('${s.id}')">Изменить</button></div>`).join(''):'<div class="empty">На эту дату смен пока нет</div>';
 }
-function openEditor(s=null){
- $('shiftDialog').showModal();$('dialogTitle').textContent=s?'Редактировать смену':'Новая смена';
- $('shiftId').value=s?.id||'';$('shiftDate').value=s?.date||selected;$('startTime').value=s?.start||'10:00';$('endTime').value=s?.end||'22:00';$('cash').value=s?.cash??0;$('evening').value=s?.evening??0;
- $('closeShift').classList.toggle('hidden',!s||s.closed);$('deleteShift').classList.toggle('hidden',!s);
- $('closeShift').textContent=s?.closed?'Смена закрыта':'Закрыть смену';$('closeShift').disabled=!!s?.closed;
- updatePreview();
+function openShift(){ $('modalTitle').textContent='Новая смена';$('shiftId').value='';$('shiftDate').value=selectedDate;$('shiftOperator').value='0';$('cash').value='';$('evening').value='';$('cashRate').value='3';$('eveningRate').value='5';$('deleteShift').classList.add('hidden');$('modal').classList.remove('hidden')}
+function editShift(id){let s=data.shifts.find(x=>x.id===id);if(!s)return;$('modalTitle').textContent='Изменить смену';$('shiftId').value=id;$('shiftDate').value=s.date;$('shiftOperator').value=String(s.operator);$('cash').value=s.cash;$('evening').value=s.evening;$('cashRate').value=s.cashRate;$('eveningRate').value=s.eveningRate;$('deleteShift').classList.remove('hidden');$('modal').classList.remove('hidden')}
+function closeModal(){$('modal').classList.add('hidden')}
+function saveShift(){
+ let date=$('shiftDate').value;if(!date){alert('Укажи дату смены');return}
+ let s={id:$('shiftId').value||String(Date.now()),date,operator:Number($('shiftOperator').value),cash:Math.max(0,Number($('cash').value)||0),evening:Math.max(0,Number($('evening').value)||0),cashRate:Math.max(0,Number($('cashRate').value)||0),eveningRate:Math.max(0,Number($('eveningRate').value)||0)};
+ let i=data.shifts.findIndex(x=>x.id===s.id);if(i>=0)data.shifts[i]=s;else data.shifts.push(s);
+ persist();selectedDate=date;viewDate=new Date(date+'T12:00:00');closeModal();renderCalendar();
 }
-function updatePreview(){let id=$('shiftId').value,s=data.shifts.find(x=>x.id===id),cr=s?.closed?s.cashRate:data.settings.cashRate,er=s?.closed?s.eveningRate:data.settings.eveningRate;let total=Number($('cash').value||0)*cr/100+Number($('evening').value||0)*er/100;$('preview').textContent=money(total);$('rateHint').textContent=`Ставки: ${cr}% от личной кассы и ${er}% от вечерних продаж${s?.closed?' (зафиксированы)':''}.`}
-$('prev').onclick=()=>{cursor.setMonth(cursor.getMonth()-1);renderCalendar()};$('next').onclick=()=>{cursor.setMonth(cursor.getMonth()+1);renderCalendar()};
-$('addShift').onclick=()=>openEditor();$('closeDialog').onclick=()=>$('shiftDialog').close();
-['cash','evening'].forEach(id=>$(id).addEventListener('input',updatePreview));
-$('shiftForm').onsubmit=e=>{e.preventDefault();let id=$('shiftId').value,old=data.shifts.find(x=>x.id===id),item={id:id||crypto.randomUUID(),date:$('shiftDate').value,start:$('startTime').value,end:$('endTime').value,cash:Number($('cash').value),evening:Number($('evening').value),closed:old?.closed||false,cashRate:old?.closed?old.cashRate:data.settings.cashRate,eveningRate:old?.closed?old.eveningRate:data.settings.eveningRate};if(old)data.shifts[data.shifts.indexOf(old)]=item;else data.shifts.push(item);persist();selected=item.date;cursor=new Date(item.date+'T12:00:00');$('shiftDialog').close();renderAll()};
-$('closeShift').onclick=()=>{let s=data.shifts.find(x=>x.id===$('shiftId').value);if(!s)return;s.date=$('shiftDate').value;s.start=$('startTime').value;s.end=$('endTime').value;s.cash=Number($('cash').value);s.evening=Number($('evening').value);s.cashRate=data.settings.cashRate;s.eveningRate=data.settings.eveningRate;s.closed=true;persist();$('shiftDialog').close();renderAll()};
-$('deleteShift').onclick=()=>{let id=$('shiftId').value;if(confirm('Удалить эту смену?')){data.shifts=data.shifts.filter(s=>s.id!==id);persist();$('shiftDialog').close();renderAll()}};
-function renderShifts(){let list=[...data.shifts].sort((a,b)=>b.date.localeCompare(a.date));$('shiftCount').textContent=list.length+' всего';$('shiftList').innerHTML=list.length?list.map(s=>`<div class="card"><div class="row"><div><b>${dateLabel(s.date,{day:'numeric',month:'short',year:'numeric'})}</b><div class="muted" style="margin-top:5px">${s.start} — ${s.end} · ${s.closed?'Закрыта':'В плане'}</div></div><div style="text-align:right"><b class="green">${money(pay(s))}</b><div class="muted" style="font-size:11px">зарплата</div></div></div><div class="actions"><button class="secondary" data-edit="${s.id}">Открыть</button></div></div>`).join(''):'<div class="card empty">Пока нет смен.</div>';$('shiftList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{let s=data.shifts.find(x=>x.id===b.dataset.edit);selected=s.date;cursor=new Date(s.date+'T12:00:00');openEditor(s)})}
-function renderAnalytics(){
- let from=$('fromDate').value,to=$('toDate').value,arr=data.shifts.filter(s=>(!from||s.date>=from)&&(!to||s.date<=to)),cash=arr.reduce((a,s)=>a+Number(s.cash||0),0),even=arr.reduce((a,s)=>a+Number(s.evening||0),0),p1=arr.reduce((a,s)=>a+Number(s.cash||0)*Number(s.cashRate??data.settings.cashRate)/100,0),p2=arr.reduce((a,s)=>a+Number(s.evening||0)*Number(s.eveningRate??data.settings.eveningRate)/100,0);
- $('stats').innerHTML=[['Смены',arr.length],['Личная касса',money(cash)],['Вечерние продажи',money(even)],['Зарплата',money(p1+p2)]].map(x=>`<div class="stat"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('');
- $('breakdown').innerHTML=`<div class="row"><span>От личной кассы</span><b>${money(p1)}</b></div><div class="barbg"><div class="bar" style="width:${p1+p2?100*p1/(p1+p2):0}%"></div></div><div class="row" style="margin-top:14px"><span>От вечерних продаж</span><b>${money(p2)}</b></div><div class="barbg"><div class="bar" style="width:${p1+p2?100*p2/(p1+p2):0}%"></div></div>`;
- let recent=arr.slice().sort((a,b)=>a.date.localeCompare(b.date)).slice(-10);$('bars').innerHTML=recent.length?recent.map(s=>`<div style="margin-bottom:11px"><div class="row"><span class="muted">${dateLabel(s.date,{day:'numeric',month:'short'})}</span><b>${money(pay(s))}</b></div><div class="barbg"><div class="bar" style="width:${Math.max(2,100*pay(s)/(Math.max(...recent.map(pay),1)))}%"></div></div></div>`).join(''):'<div class="empty">Нет данных за выбранный период.</div>';
+function deleteShift(){let id=$('shiftId').value;if(!confirm('Удалить эту смену?'))return;data.shifts=data.shifts.filter(s=>s.id!==id);persist();closeModal();renderCalendar()}
+function renderSalary(){
+ let y=salaryDate.getFullYear(),m=salaryDate.getMonth(),month=`${y}-${String(m+1).padStart(2,'0')}`,days=new Date(y,m+1,0).getDate();
+ $('salaryMonthLabel').textContent=salaryDate.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+ let ss=data.shifts.filter(s=>s.date.startsWith(month)),totalCash=ss.reduce((a,s)=>a+s.cash,0);
+ let pool=ss.reduce((a,s)=>a+s.cash*s.cashRate/100,0);
+ $('totalCash').textContent=money(totalCash);$('totalPool').textContent=money(pool);$('daysInMonth').textContent=days;$('totalShifts').textContent=ss.length;
+ $('operatorSalary').innerHTML=[0,1].map(op=>{
+  let own=ss.filter(s=>s.operator===op),count=own.length,eveningSales=own.reduce((a,s)=>a+s.evening,0),eveningPay=own.reduce((a,s)=>a+s.evening*s.eveningRate/100,0);
+  let cashPay=pool/days*count,total=cashPay+eveningPay;
+  return `<div class="card"><div class="row between"><h2>${esc(data.operators[op]||('Оператор '+(op+1)))}</h2><span class="pill">${count} смен</span></div><div class="big green">${money(total)}</div><div class="muted" style="font-size:11px;margin:3px 0 12px">Итого за месяц</div><div class="grid"><div class="stat"><div class="muted">Доля общего процента</div><strong>${money(cashPay)}</strong></div><div class="stat"><div class="muted">Вечерний процент</div><strong>${money(eveningPay)}</strong></div><div class="stat"><div class="muted">Вечерние продажи</div><strong>${money(eveningSales)}</strong></div><div class="stat"><div class="muted">Отработано смен</div><strong>${count}</strong></div></div></div>`;
+ }).join('');
 }
-$('fromDate').value=localDate(new Date(new Date().getFullYear(),new Date().getMonth(),1));$('toDate').value=today();$('fromDate').onchange=renderAnalytics;$('toDate').onchange=renderAnalytics;
-function renderSettings(){$('cashRate').value=data.settings.cashRate;$('eveningRate').value=data.settings.eveningRate}
-$('saveSettings').onclick=()=>{data.settings.cashRate=Math.max(0,Number($('cashRate').value)||0);data.settings.eveningRate=Math.max(0,Number($('eveningRate').value)||0);persist();renderAll();alert('Настройки сохранены. Закрытые смены не пересчитаны.')};
-$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shiftpro-backup.json';a.click();URL.revokeObjectURL(a.href)};
-$('clearData').onclick=()=>{if(confirm('Точно удалить все смены и настройки? Это действие нельзя отменить.')){data={shifts:[],settings:{cashRate:3,eveningRate:5}};persist();renderAll()}};
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['schedule','shifts','analytics','settings'].forEach(t=>$(t+'View').classList.toggle('hidden',t!==activeTab));if(activeTab==='shifts')renderShifts();if(activeTab==='analytics')renderAnalytics();if(activeTab==='settings')renderSettings()});
-function renderAll(){renderCalendar();renderSelected();renderShifts();renderAnalytics();renderSettings()}
-renderAll();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+function saveSettings(){data.operators=[$('op1').value.trim()||'Оператор 1',$('op2').value.trim()||'Оператор 2'];persist();renderCalendar();alert('Имена сохранены')}
+function exportData(){let blob=new Blob([JSON.stringify({version:2,...data},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ShiftPro-backup-'+iso(new Date())+'.json';a.click();URL.revokeObjectURL(url)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.shifts))throw Error();if(!confirm('Импорт заменит текущие данные. Продолжить?'))return;data={operators:Array.isArray(x.operators)?x.operators:['Оператор 1','Оператор 2'],shifts:x.shifts};persist();renderCalendar();alert('Данные восстановлены')}catch(err){alert('Не удалось прочитать резервную копию')}e.target.value=''};r.readAsText(f)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+load();renderCalendar();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
